@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b1a">
+<title>المصحف المجوّد — عبد الباسط عبد الصمد</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>المصحف المجوّد</h1>
+  <p class="reciter">عبد الباسط عبد الصمد</p>
+  <div class="editions" id="editions" role="group" aria-label="اختيار الجودة"></div>
+</header>
+
+<main>
+  <section class="picker" aria-label="اختيار السورة">
+    <input id="search" type="search" inputmode="search" placeholder="ابحث باسم السورة أو رقمها" autocomplete="off" aria-label="بحث">
+    <div class="surahs" id="surahList"></div>
+  </section>
+</main>
+
+<div class="player" id="player" hidden>
+  <div class="nowline">
+    <span id="nowSurah">—</span>
+    <span class="ayahbig" id="nowAyah"></span>
+  </div>
+  <div class="bar" id="bar" role="slider" tabindex="0" aria-label="شريط التقدّم" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="barfill" id="barfill"></div>
+  </div>
+  <div class="times"><span id="tcur">٠:٠٠</span><span id="tdur">٠:٠٠</span></div>
+  <div class="controls">
+    <button id="prev" class="ctl" aria-label="الآية السابقة">⏮</button>
+    <button id="play" class="ctl play" aria-label="تشغيل">▶</button>
+    <button id="next" class="ctl" aria-label="الآية التالية">⏭</button>
+  </div>
+  <div class="ayahstrip" id="ayahStrip" aria-label="آيات السورة"></div>
+  <p class="hint" id="hint" hidden></p>
+</div>
+
+<footer class="foot">
+  <span id="editionNote"></span>
+</footer>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
