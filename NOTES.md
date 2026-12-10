@@ -14,8 +14,11 @@
 | --- | --- | --- | --- | --- |
 | `mujawwad-128` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-128kbps-ayat` | `b51dcd78d9bd038ce3b8b057cf826d9d5e229046` | 2026-12-10 | 4019 |
 | `mujawwad-64` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-64kbps-ayat` | `9a00855e617dddf549f1e2a1a614107268806680` | 2026-12-10 | 4019 |
+| `naeena-128` | `mahmoud01090723076-max/ahmed-naeena-mujawwad-radio-128kbps-ayat` | `3712b5fc153b45a72713c1e578dd141505ba94c4` | 2026-12-10 | 6348 |
+| `naeena-64` | `mahmoud01090723076-max/ahmed-naeena-mujawwad-radio-64kbps-ayat` | `98a1bc3d9dc58ed0af913f454e8a32e0381ebd8a` | 2026-12-10 | 6348 |
 
-كلاهما: عبد الباسط عبد الصمد، المصحف المجوّد، آية آية. النسختان متطابقتان في أسماء الملفات.
+- عبد الباسط عبد الصمد (`mujawwad-*`): المصحف المجوّد آية آية، ٥٧ سورة (٤٥ كاملة و١٢ ناقصة)، والنسختان متطابقتان في أسماء الملفات.
+- أحمد نعينع (`naeena-*`): المصحف المجوّد آية آية، ١١٤ سورة كاملة (٦٣٤٨ ملفاً = ٦٢٣٦ آية + ١١٢ بسملة)، والنسختان متطابقتان في أسماء الملفات.
 
 ## لماذا sha وليس اسم الفرع
 
@@ -76,8 +79,8 @@ GET https://api.github.com/repos/<owner>/<repo>/git/trees/<sha>?recursive=1
 }
 ```
 
-تظهر النسخة تلقائياً كزرّ ثالث، وتُبنى قوائمها من `files`. لو أردت تجميع القُرّاء في
-قوائم منفصلة لاحقاً، أضف حقلاً `group` واستخدمه في `renderEditions` و`renderSurahs`.
+تظهر النسخة تلقائياً كزرّ رابع، ويتبدّل اسم القارئ أعلى الصفحة تلقائياً من `reciter`،
+وتُبنى قوائمها من `files`.
 
 ## ملاحظات تشغيل
 
