@@ -166,6 +166,7 @@
     }
     updateMediaSession();
     saveState();
+    syncHash();
     prefetchNext();
   }
 
@@ -304,6 +305,11 @@
     } catch (e) {}
   }
 
+  function syncHash() {
+    if (!state.surah) { return; }
+    try { history.replaceState(null, '', '#/' + state.surah + '/' + state.ayahs[state.idx]); } catch (e) {}
+  }
+
   // ---------- persistence + hash ----------
   function saveState() {
     try {
@@ -329,6 +335,14 @@
   renderEditions();
   renderSurahs('');
   paintProgress();
+
+  window.addEventListener('hashchange', function () {
+    var h = readHash();
+    if (h && ayahsFor(h.surah).length) {
+      var same = state.surah === h.surah;
+      selectSurah(h.surah, h.ayah, same && !audio.paused);
+    }
+  });
 
   if (hash && ayahsFor(hash.surah).length) {
     selectSurah(hash.surah, hash.ayah, false);
