@@ -12,12 +12,12 @@
 
 | المعرّف في الصفحة | المستودع | commit sha | تاريخ البناء | الملفات |
 | --- | --- | --- | --- | --- |
-| `mujawwad-128` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-128kbps-ayat` | `2a38a7b318807cdc8a946efa0a6a645859614bfe` | 2026-12-10 | 6182 |
-| `mujawwad-64` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-64kbps-ayat` | `ef48092269dbce30564826a1f06827f283e8d4e0` | 2026-12-10 | 6182 |
+| `mujawwad-128` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-128kbps-ayat` | `92d70abda08219c6f0a70b0324f8e8186db30289` | 2026-12-10 | 6290 |
+| `mujawwad-64` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-64kbps-ayat` | `d821c0d72135e554502e892243ff767e1f6511af` | 2026-12-10 | 6290 |
 | `naeena-128` | `mahmoud01090723076-max/ahmed-naeena-mujawwad-radio-128kbps-ayat` | `b3e5c354b560bf019244d91e3855d79cde755ac1` | 2026-12-10 | 6348 |
 | `naeena-64` | `mahmoud01090723076-max/ahmed-naeena-mujawwad-radio-64kbps-ayat` | `3bedd8626367168ea2c151319286593be8393c92` | 2026-12-10 | 6348 |
 
-- عبد الباسط عبد الصمد (`mujawwad-128`، `mujawwad-64`): 112 سورة (109 كاملة و3 ناقصة)، 6182 ملفاً في كل نسخة، والنسختان متطابقتان في أسماء الملفات.
+- عبد الباسط عبد الصمد (`mujawwad-128`، `mujawwad-64`): 113 سورة (111 كاملة و2 ناقصة)، 6290 ملفاً في كل نسخة، والنسختان متطابقتان في أسماء الملفات.
 - أحمد نعينع (`naeena-128`، `naeena-64`): 114 سورة (114 كاملة و0 ناقصة)، 6348 ملفاً في كل نسخة، والنسختان متطابقتان في أسماء الملفات.
 
 ## لماذا sha وليس اسم الفرع
