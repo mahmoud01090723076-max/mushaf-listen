@@ -86,7 +86,7 @@
     return r ? expand(r) : [];
   }
   function fileFor(ayah) { return pad3(state.surah) + pad3(ayah) + '.mp3'; }
-  function urlFor(ed, file) { return CDN + ed.repo + '@' + ed.sha + '/' + file; }
+  function urlFor(ed, file) { return CDN + ed.repo + '@main/' + file; }
   function currentUrl() { return urlFor(state.edition, fileFor(state.ayahs[state.idx])); }
 
   function isComplete(n) {
