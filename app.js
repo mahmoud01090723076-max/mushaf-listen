@@ -36,19 +36,10 @@
   D.surahs.forEach(function (s) { surahByN[s.n] = s; });
 
   var audio = $('audio');
-  // jsDelivr intermittently answers 403 for a file it has not indexed yet (it reports that as
-  // "package size exceeded 50 MB"). Retry the same file once from raw at the same pinned sha.
-  audio.addEventListener('error', function () {
-    if (state.fellBack || !state.surah || !state.ayahs.length) { return; }
-    state.fellBack = true;
-    var f = fileFor(state.ayahs[state.idx]);
-    audio.src = rawFor(state.edition, f);
-    audio.load();
-    var pr = audio.play();
-    if (pr && pr.catch) { pr.catch(function () {}); }
-  });
   var player = $('player');
-  var state = { edition: null, surah: null, ayahs: [], idx: 0, dragging: false, skipping: 0 };
+  var state = { edition: null, surah: null, ayahs: [], idx: 0, dragging: false, skipping: 0,
+                srcs: [], srcIdx: 0, wantPlay: false };
+  window.__mushafStats = { fallbacks: 0, skips: 0, lastFallback: null };
   var prefetcher = null;
   var hintTimer = null;
 
@@ -99,7 +90,11 @@
   function fileFor(ayah) { return pad3(state.surah) + pad3(ayah) + '.mp3'; }
   function urlFor(ed, file) { return CDN + ed.repo + '@' + ed.sha + '/' + file; }
   function rawFor(ed, file) { return 'https://raw.githubusercontent.com/' + ed.repo + '/' + ed.sha + '/' + file; }
-  function currentUrl() { return urlFor(state.edition, fileFor(state.ayahs[state.idx])); }
+  // Source order for one ayah: jsDelivr first, then raw.githubusercontent at the same pinned
+  // sha (slower, and it sends content-disposition, but it serves audio/mpeg with ranges and an
+  // <audio> element does not care about the disposition). Skip only when both fail.
+  function sourcesFor(ed, file) { return [urlFor(ed, file), rawFor(ed, file)]; }
+  function currentUrl() { return state.srcs[state.srcIdx] || urlFor(state.edition, fileFor(state.ayahs[state.idx])); }
 
   function isComplete(n) {
     var s = surahByN[n];
@@ -164,8 +159,9 @@
     if (!state.ayahs.length) { return; }
     state.idx = Math.max(0, Math.min(i, state.ayahs.length - 1));
     state.skipping = 0;
-    state.fellBack = false;
-    audio.src = currentUrl();
+    state.srcs = sourcesFor(state.edition, fileFor(state.ayahs[state.idx]));
+    state.srcIdx = 0;
+    audio.src = state.srcs[0];
     audio.load();
     if (opt.seek) {
       audio.addEventListener('loadedmetadata', function once() {
@@ -174,6 +170,7 @@
       });
     }
     paintNow();
+    state.wantPlay = opt.autoplay !== false;
     if (opt.autoplay !== false) {
       var p = audio.play();
       if (p && p.catch) { p.catch(function () { showHint('اضغط ▶ للتشغيل'); }); }
@@ -284,8 +281,21 @@
   audio.addEventListener('ended', function () { saveState(); next(); });
   audio.addEventListener('error', function () {
     if (!state.surah) { return; }
+    if (state.srcIdx + 1 < state.srcs.length) {
+      state.srcIdx += 1;
+      window.__mushafStats.fallbacks += 1;
+      window.__mushafStats.lastFallback = state.srcs[state.srcIdx];
+      audio.src = state.srcs[state.srcIdx];
+      audio.load();
+      if (state.wantPlay) {
+        var pp = audio.play();
+        if (pp && pp.catch) { pp.catch(function () {}); }
+      }
+      return;
+    }
     var a = state.ayahs[state.idx];
     state.skipping++;
+    window.__mushafStats.skips += 1;
     if (state.skipping > state.ayahs.length) { showHint('تعذّر تشغيل هذه السورة'); return; }
     showHint('تعذّر تحميل الآية ' + ar(a) + '، تخطٍّ…');
     setTimeout(function () {
@@ -295,7 +305,8 @@
 
   $('play').addEventListener('click', function () {
     if (!state.surah) { return; }
-    if (audio.paused) { audio.play(); } else { audio.pause(); }
+    if (audio.paused) { state.wantPlay = true; audio.play(); }
+    else { state.wantPlay = false; audio.pause(); }
   });
   $('next').addEventListener('click', next);
   $('prev').addEventListener('click', prev);
@@ -312,8 +323,8 @@
         artist: state.edition.reciter + ' · ' + state.edition.bitrate,
         album: 'المصحف المجوّد'
       });
-      navigator.mediaSession.setActionHandler('play', function () { audio.play(); });
-      navigator.mediaSession.setActionHandler('pause', function () { audio.pause(); });
+      navigator.mediaSession.setActionHandler('play', function () { state.wantPlay = true; audio.play(); });
+      navigator.mediaSession.setActionHandler('pause', function () { state.wantPlay = false; audio.pause(); });
       navigator.mediaSession.setActionHandler('previoustrack', prev);
       navigator.mediaSession.setActionHandler('nexttrack', next);
     } catch (e) {}
