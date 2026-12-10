@@ -114,7 +114,7 @@
       b.className = 'surah';
       if (state.surah === s.n) { b.setAttribute('aria-current', 'true'); }
       var full = isComplete(s.n);
-      var count = full ? (s.ayat + ' آية') : (list.filter(function (a) { return a > 0; }).length + ' من ' + s.ayat);
+      var count = full ? (ar(s.ayat) + ' آية') : (ar(list.filter(function (x) { return x > 0; }).length) + ' من ' + ar(s.ayat));
       b.innerHTML = '<span class="num">' + ar(s.n) + '</span>' +
         '<span class="nm">' + s.name + '</span>' +
         '<span class="cnt">' + count + (full ? ' ✓' : '') + '</span>';
