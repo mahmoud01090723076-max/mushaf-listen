@@ -54,7 +54,7 @@ main{padding:8px 14px 0;max-width:720px;margin:0 auto}
 
 .player{
   position:fixed;inset-inline:0;bottom:0;z-index:10;
-  background:linear-gradient(180deg,rgba(23,48,45,.97),#122422);
+  background:#152a27;
   border-top:1px solid var(--line);
   padding:10px 14px calc(env(safe-area-inset-bottom,0px) + 10px);
   box-shadow:0 -12px 30px rgba(0,0,0,.45);
@@ -62,10 +62,10 @@ main{padding:8px 14px 0;max-width:720px;margin:0 auto}
 .nowline{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
 #nowSurah{font-weight:700;font-size:1.05rem}
 .ayahbig{color:var(--gold2);font-size:1rem;white-space:nowrap}
-.bar{height:26px;display:flex;align-items:center;cursor:pointer;touch-action:none}
-.bar::before{content:"";position:absolute;height:6px;border-radius:6px;background:#2b4a45;inset-inline:14px}
-.bar{position:relative}
-.barfill{position:relative;height:6px;border-radius:6px;background:var(--gold);width:0%;pointer-events:none}
+.bar{position:relative;height:30px;cursor:pointer;touch-action:none;margin:0}
+.bar::before{content:"";position:absolute;inset-inline:0;top:50%;transform:translateY(-50%);height:6px;border-radius:6px;background:#2b4a45}
+.barfill{position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);height:6px;border-radius:6px;background:var(--gold);width:0%;pointer-events:none}
+.barfill::after{content:"";position:absolute;top:50%;inset-inline-end:-9px;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 4px rgba(216,178,106,.18)}
 .times{display:flex;justify-content:space-between;color:var(--dim);font-size:.78rem;margin-top:-2px}
 .controls{display:flex;align-items:center;justify-content:center;gap:26px;margin:8px 0 6px}
 .ctl{
