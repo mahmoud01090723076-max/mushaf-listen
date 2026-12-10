@@ -36,6 +36,17 @@
   D.surahs.forEach(function (s) { surahByN[s.n] = s; });
 
   var audio = $('audio');
+  // jsDelivr intermittently answers 403 for a file it has not indexed yet (it reports that as
+  // "package size exceeded 50 MB"). Retry the same file once from raw at the same pinned sha.
+  audio.addEventListener('error', function () {
+    if (state.fellBack || !state.surah || !state.ayahs.length) { return; }
+    state.fellBack = true;
+    var f = fileFor(state.ayahs[state.idx]);
+    audio.src = rawFor(state.edition, f);
+    audio.load();
+    var pr = audio.play();
+    if (pr && pr.catch) { pr.catch(function () {}); }
+  });
   var player = $('player');
   var state = { edition: null, surah: null, ayahs: [], idx: 0, dragging: false, skipping: 0 };
   var prefetcher = null;
@@ -86,7 +97,8 @@
     return r ? expand(r) : [];
   }
   function fileFor(ayah) { return pad3(state.surah) + pad3(ayah) + '.mp3'; }
-  function urlFor(ed, file) { return CDN + ed.repo + '@main/' + file; }
+  function urlFor(ed, file) { return CDN + ed.repo + '@' + ed.sha + '/' + file; }
+  function rawFor(ed, file) { return 'https://raw.githubusercontent.com/' + ed.repo + '/' + ed.sha + '/' + file; }
   function currentUrl() { return urlFor(state.edition, fileFor(state.ayahs[state.idx])); }
 
   function isComplete(n) {
@@ -152,6 +164,7 @@
     if (!state.ayahs.length) { return; }
     state.idx = Math.max(0, Math.min(i, state.ayahs.length - 1));
     state.skipping = 0;
+    state.fellBack = false;
     audio.src = currentUrl();
     audio.load();
     if (opt.seek) {
