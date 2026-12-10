@@ -58,6 +58,7 @@
       b.addEventListener('click', function () { switchEdition(ed.id); });
       box.appendChild(b);
     });
+    $('reciterLine').textContent = state.edition.reciter;
     $('editionNote').textContent = state.edition.repo.split('/')[1] + ' @ ' + state.edition.sha.slice(0, 7);
   }
 
