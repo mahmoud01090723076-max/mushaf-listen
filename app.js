@@ -182,8 +182,8 @@
       if (k === state.idx) { c.setAttribute('aria-current', 'true'); } else { c.removeAttribute('aria-current'); }
     });
     var cur = strip.children[state.idx];
-    if (cur && strip.scrollTo) {
-      strip.scrollTo({ left: cur.offsetLeft - strip.clientWidth / 2 + cur.clientWidth / 2, behavior: 'smooth' });
+    if (cur && cur.scrollIntoView) {
+      try { cur.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } catch (e) { cur.scrollIntoView(false); }
     }
   }
 
