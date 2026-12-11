@@ -12,10 +12,10 @@
 
 | المعرّف في الصفحة | المستودع | commit sha | تاريخ البناء | الملفات |
 | --- | --- | --- | --- | --- |
-| `mujawwad-128` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-128kbps-ayat` | `07e9c848d6535b735ffcb17dbf5ef2f465c41b4a` | 2026-12-11 | 6348 |
-| `mujawwad-64` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-64kbps-ayat` | `b2283601e895949b5749d896613d6777f0727984` | 2026-12-11 | 6348 |
-| `naeena-128` | `mahmoud01090723076-max/ahmed-naeena-mujawwad-radio-128kbps-ayat` | `3811a8295d2fb9e17d72f1d860eb2e976c7ee398` | 2026-12-11 | 6348 |
-| `naeena-64` | `mahmoud01090723076-max/ahmed-naeena-mujawwad-radio-64kbps-ayat` | `be56fe6e6cc73cb71b1c954e2ccf8d5a4269ae72` | 2026-12-11 | 6348 |
+| `mujawwad-128` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-128kbps-ayat` | `814bee02921538e219d65d25c8766142f5467aff` | 2026-12-11 | 6348 |
+| `mujawwad-64` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-64kbps-ayat` | `ca0c6dc824e84336b1ddf1daa3bc95122343b520` | 2026-12-11 | 6348 |
+| `naeena-128` | `mahmoud01090723076-max/ahmed-naeena-mujawwad-radio-128kbps-ayat` | `46bd1749d360b90c02d71832bbd6fec6beddd5f4` | 2026-12-11 | 6348 |
+| `naeena-64` | `mahmoud01090723076-max/ahmed-naeena-mujawwad-radio-64kbps-ayat` | `80c35d9a313c285319720d76da646cd64291973c` | 2026-12-11 | 6348 |
 
 - عبد الباسط عبد الصمد (`mujawwad-128`، `mujawwad-64`): 114 سورة (114 كاملة و0 ناقصة)، 6348 ملفاً في كل نسخة، والنسختان متطابقتان في أسماء الملفات.
 - أحمد نعينع (`naeena-128`، `naeena-64`): 114 سورة (114 كاملة و0 ناقصة)، 6348 ملفاً في كل نسخة، والنسختان متطابقتان في أسماء الملفات.
