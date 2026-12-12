@@ -12,8 +12,8 @@
 
 | المعرّف في الصفحة | المستودع | commit sha | تاريخ البناء | الملفات |
 | --- | --- | --- | --- | --- |
-| `mujawwad-128` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-128kbps-ayat` | `814bee02921538e219d65d25c8766142f5467aff` | 2026-12-11 | 6348 |
-| `mujawwad-64` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-64kbps-ayat` | `66214de0e99f4d8b8298cc32721e70c0e7a0ff3b` | 2026-12-11 | 6348 |
+| `mujawwad-128` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-128kbps-ayat` | `c63869d8856d99a09a19af94fc5655c14fa38a6e` | 2026-12-12 | 6348 |
+| `mujawwad-64` | `mahmoud01090723076-max/abdulbasit-abdulsamad-mujawwad-radio-64kbps-ayat` | `7f9cfc6e5adf328d7341e4fe8afd0a02a77c5426` | 2026-12-12 | 6348 |
 | `naeena-128` | `mahmoud01090723076-max/ahmed-naeena-mujawwad-radio-128kbps-ayat` | `692f9fa13045df043c023618cd6a5f4ac0b4e225` | 2026-12-11 | 6348 |
 | `naeena-64` | `mahmoud01090723076-max/ahmed-naeena-mujawwad-radio-64kbps-ayat` | `de21aca7091f9a48e5c0a1f5703f5f67f09bd560` | 2026-12-11 | 6348 |
 
